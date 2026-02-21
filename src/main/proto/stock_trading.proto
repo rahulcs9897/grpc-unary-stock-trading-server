@@ -1,0 +1,25 @@
+
+
+syntax = "proto3";
+
+//Generate individual class for request response class
+option  java_multiple_files=true;
+// Package name for request response class
+option java_package="com.stocktradingserver";
+option  java_outer_classname="StockTradingProto";
+
+service StockTradingService{
+  rpc getStockPrice(StockRequest) returns (StockResponse);
+}
+
+
+message StockRequest{
+  string stock_symbol=1;
+}
+
+message StockResponse{
+  string stock_symbol=1;
+  double price=2;
+  string timestamp=3;
+
+}
